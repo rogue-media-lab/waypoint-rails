@@ -46,7 +46,7 @@ gem "devise", "~> 5.0"
 # Cloudflare R2 (S3-compatible) for Active Storage
 gem "aws-sdk-s3", require: false
 
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
 
 group :development, :test do
   # Ruby LSP for Zed / editor intelligence
