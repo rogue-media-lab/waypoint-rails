@@ -1,0 +1,4 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+#
+# User fixtures are intentionally empty: login tests create users inline
+# (passwords must be encrypted per-record, which fixtures handle poorly).

@@ -40,6 +40,9 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
+# Devise authentication (email/password)
+gem "devise", "~> 5.0"
+
 # Cloudflare R2 (S3-compatible) for Active Storage
 gem "aws-sdk-s3", require: false
 

@@ -1,9 +1,13 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Seeds the first admin account. Accounts are admin-created (no public
+# registration); this runs only when the users table is empty.
+if User.count.zero?
+  email    = ENV.fetch("WAYPOINT_ADMIN_EMAIL", "mason@roguemedialab.com")
+  password = ENV.fetch("WAYPOINT_ADMIN_PASSWORD") { SecureRandom.hex(12) }
+
+  User.create!(email: email, password: password,
+               password_confirmation: password, role: :admin)
+
+  puts "Seeded admin: #{email}"
+  puts "Password: #{password}"
+  puts "(Set WAYPOINT_ADMIN_PASSWORD to control it; note it now — no reset flow yet.)"
+end
